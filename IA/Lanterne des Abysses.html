@@ -94,6 +94,35 @@ UI.innerHTML=`<h1 style="font-size:clamp(20px,4vw,34px)">Choisis ta lanterne</h1
 <div class="row">${SH.map(([k,n,d])=>`<button class="card" ${S.ess<cost(k)||S[k]>=10?'disabled':''} onclick="buy('${k}')"><b>${n} (niv. ${S[k]}/10)</b>${d}<span>${S[k]>=10?'MAX':cost(k)+' essence'}</span></button>`).join('')}</div>
 <div class="row"><button onclick="menu()">← Modes</button><button onclick="newRun()" style="font-size:1.2em;padding:10px 28px">▶ Descendre</button></div>`;
 }
+const pl=n=>n>1?'s':'';
+const EF={
+'Flamme vive':n=>`+${Math.round((1.25**n-1)*100)} % de dégâts`,
+'Mèche rapide':n=>`+${Math.round((1/.82**n-1)*100)} % de cadence de tir`,
+'Triple éclat':n=>`+${n} projectile${pl(n)} (${P.n} au total)`,
+'Lumière perçante':n=>`Les tirs traversent ${n} ennemi${pl(n)} de plus`,
+'Ricochet':n=>`${n} rebond${pl(n)} sur les murs`,
+'Pas d’ombre':n=>`+${Math.round((1.15**n-1)*100)} % de vitesse`,
+'Cœur de cire':n=>`+${30*n} PV max`,
+'Vampirisme':n=>`${2*n} PV rendus par ennemi tué`,
+'Éclipse':n=>`Esquive rechargée ${Math.round((1-.7**n)*100)} % plus vite`,
+'Lucioles':n=>`${n} orbe${pl(n)} tournant${pl(n)}`,
+'Supernova':n=>`Explosion à la mort : rayon ${50+10*n}, ${150*n} % des dégâts`,
+'Œil de verre':n=>`+${15*n} % de critiques (${Math.round(P.crit*100)} % au total)`,
+'Gros calibre':n=>`Tirs +${2*n} de taille, +${Math.round((1.15**n-1)*100)} % de dégâts`,
+'Soin d’urgence':n=>`${50*n} PV soignés au total`,
+'Bouclier de lumière':n=>`Absorbe 1 coup, recharge en ${Math.max(6,15-2*P.shl)} s ${P.shon?'(prêt)':'(en recharge)'}`,
+'Onde de choc':n=>`Esquive : explosion de rayon ${70+20*n}, ${Math.round((1+.6*n)*100)} % des dégâts`,
+'Tir arrière':n=>`${n} projectile${pl(n)} tiré${pl(n)} derrière toi`,
+'Lanterne chercheuse':n=>`Virage des tirs : ${Math.min(7,2*n)} rad/s`,
+'Régénération':n=>`+${(.8*n).toFixed(1).replace('.',',')} PV par seconde`,
+'Seconde chance':n=>`${P.rev} résurrection${pl(P.rev)} restante${pl(P.rev)} (50 % de PV)`,
+'Givre':n=>`Ennemis ralentis de ${Math.round(Math.min(.65,.2*n)*100)} % (moitié pour les boss)`,
+'Aura d’abysse':n=>`Rayon ${62+14*n}, ${70*n} % des dégâts par seconde`
+};
+function pwList(){
+const a=Object.entries(P.pw||{}).filter(([k,n])=>n>0).sort((x,y)=>y[1]-x[1]);
+if(!a.length)return '<p style="opacity:.6">Aucun pouvoir pour l’instant.</p>';
+return `<b>Pouvoirs actifs</b><div style="width:min(520px,92%);max-height:190px;overflow:auto;text-align:left;font-size:12px;display:flex;flex-direction:column;gap:4px">${a.map(([k,n])=>`<div><b style="color:#ffd166">${k}</b> · niv. ${n}<br><span style="opacity:.85">${EF[k]?EF[k](n):''}</span></div>`).join('')}</div>`}
 function lim(u){if(!S.cfg.caps||!CAP[u[0]])return 99;const sv=P,c=CAP[u[0]];P=mkP();CH[ci].f(P);let n=0;while(n<99&&c()){u[2]();n++}P=sv;return n}
 function capG(){const g=S.cfg.gift=Object.assign({},S.cfg.gift);UP.forEach(u=>{const m=lim(u);if((g[u[0]]||0)>m){if(m)g[u[0]]=m;else delete g[u[0]]}});save()}
 function gf(i,v){const g=S.cfg.gift=Object.assign({},S.cfg.gift),n=Math.max(0,Math.min(lim(UP[i]),Math.floor(+v)||0));if(n)g[UP[i][0]]=n;else delete g[UP[i][0]];save()}
@@ -110,7 +139,7 @@ ${L('bf','Boss toutes les N salles (0 = aucun)',0,10,1)}
 <label style="display:flex;justify-content:space-between"><span>Types de boss</span><select onchange="cf('bt',this.value)"><option value="all" ${c.bt=='all'?'selected':''}>Tous</option><option value="solo" ${c.bt=='solo'?'selected':''}>Solo seulement</option><option value="duo" ${c.bt=='duo'?'selected':''}>Duo seulement</option></select></label>
 ${L('hp','PV du joueur (×)',.5,5,.25)}${L('pd','Dégâts du joueur (×)',.5,5,.25)}${L('pc','Pouvoirs proposés par salle',2,9,1)}${L('hl','Soin entre les salles (%)',0,100,5)}
 <b style="margin-top:6px">Bonus de départ (niveau voulu : limité si les plafonds sont activés, sinon 99 max)</b>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;max-height:150px;overflow:auto;padding-right:4px">${UP.map((u,i)=>`<label title="${u[1]}" style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span>${u[0]} <small style="opacity:.6">(max ${lim(u)})</small></span><input type="number" min="0" max="${lim(u)}" value="${(c.gift||{})[u[0]]||0}" style="width:54px" onchange="gf(${i},this.value);this.value=(S.cfg.gift[UP[${i}][0]]||0)"></label>`).join('')}</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;max-height:260px;overflow:auto;padding-right:4px">${UP.map((u,i)=>`<label title="${u[1]}" style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span>${u[0]} <small style="opacity:.6">(max ${lim(u)})</small><br><small style="opacity:.8;color:#ffd166">${u[1]}</small></span><input type="number" min="0" max="${lim(u)}" value="${(c.gift||{})[u[0]]||0}" style="width:54px" onchange="gf(${i},this.value);this.value=(S.cfg.gift[UP[${i}][0]]||0)"></label>`).join('')}</div>
 </div>
 <div class="row"><button onclick="menu()">← Modes</button><button onclick="S.cfg=Object.assign({},DC);save();cfgScreen()">Réinitialiser</button><button onclick="CF=mkCF('pe');chars()" style="font-size:1.1em;padding:8px 22px">Continuer →</button></div>`;
 }
@@ -119,10 +148,10 @@ function buy(k){if(S.ess>=cost(k)&&S[k]<10){S.ess-=cost(k);S[k]++;save();chars()
 
 function newRun(){
 P=mkP();CH[ci].f(P);P.col=CH[ci].col;
-if(CF.mode=='pe'){UP.forEach(u=>{for(let i=0;i<((CF.gift||{})[u[0]]||0)&&(!CF.caps||!CAP[u[0]]||CAP[u[0]]());i++)u[2]()});P.hp=P.mh}
+if(CF.mode=='pe'){UP.forEach(u=>{for(let i=0;i<((CF.gift||{})[u[0]]||0)&&(!CF.caps||!CAP[u[0]]||CAP[u[0]]());i++){u[2]();P.pw[u[0]]=(P.pw[u[0]]||0)+1}});P.hp=P.mh}
 room=0;ess=0;nextRoom();
 }
-const mkP=()=>({x:W/2,y:H/2,mh:(100+20*S.hp)*CF.hp,hp:(100+20*S.hp)*CF.hp,spd:200+12*S.spd,dmg:10*(1+.15*S.dmg)*CF.pd,rate:.34,n:1,pierce:0,bounce:0,ls:0,orbs:0,boom:0,crit:.05,dcd:1.6,dc:0,inv:0,dash:0,dx:0,dy:0,r:11,br:4,cd:0,shl:0,sht:0,shon:false,dn:0,rear:0,hm:0,rg:0,fr:0,au:0,rev:0});
+const mkP=()=>({x:W/2,y:H/2,mh:(100+20*S.hp)*CF.hp,hp:(100+20*S.hp)*CF.hp,spd:200+12*S.spd,dmg:10*(1+.15*S.dmg)*CF.pd,rate:.34,n:1,pierce:0,bounce:0,ls:0,orbs:0,boom:0,crit:.05,dcd:1.6,dc:0,inv:0,dash:0,dx:0,dy:0,r:11,br:4,cd:0,pw:{},shl:0,sht:0,shon:false,dn:0,rear:0,hm:0,rg:0,fr:0,au:0,rev:0});
 // Difficulté linéaire : PV +14 %, vitesse +1,2 %, dégâts +4 % par salle ; ennemis = 4 + 2 × salle
 const mHP=()=>1+.14*room*CF.d,mSP=()=>1+.012*room*CF.d,mDM=()=>1+.04*room*CF.d*CF.ed,isB=()=>CF.bf>0&&room%CF.bf==0;
 const BN={z:'Léviathan',y:'Tisseur d’Ombre',x:'Béhémoth',w:'Méduse Royale'};
@@ -184,7 +213,7 @@ UI.className='';
 UI.innerHTML=`<h1 style="font-size:clamp(20px,4vw,32px)">Salle ${room} purifiée</h1><p>Choisis un pouvoir (touches 1 à ${choices.length})${isB()?' · récompense de boss : +1 choix':''}</p><div class="row">${choices.map((u,i)=>`<button class="card" onclick="take(${i})"><b>${i+1}. ${u[0]}</b>${u[1]}</button>`).join('')}</div>`;
 }
 function take(i){
-if(st!='pick'||!choices[i])return;choices[i][2]();
+if(st!='pick'||!choices[i])return;choices[i][2]();P.pw[choices[i][0]]=(P.pw[choices[i][0]]||0)+1;
 P.hp=Math.min(P.mh,P.hp+P.mh*(isB()?Math.max(.3,CF.hl/100):CF.hl/100));
 nextRoom();
 }
@@ -197,6 +226,7 @@ if(st!='play')return;
 st='pause';UI.className='p';
 UI.innerHTML=`<h1>PAUSE</h1>
 <p>Salle <b>${room}</b>${isB()?' (BOSS)':''} · PV <b>${Math.ceil(P.hp)}/${P.mh}</b> · Essence de la descente <b style="color:#ffd166">+${ess}</b></p>
+${pwList()}
 <div class="row" style="flex-direction:column;align-items:stretch;min-width:min(280px,80%)">
 <button onclick="resume()" style="font-size:1.1em;padding:10px">▶ Reprendre</button>
 <button onclick="saveGame()" style="font-size:1.1em;padding:10px">💾 Sauvegarder la partie (fichier)</button>
