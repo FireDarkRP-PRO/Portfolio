@@ -8,10 +8,10 @@
 :root{--bg:#e9eef5;--fg:#0b1020;--ac:#0a8f7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#05070f;--fg:#dff3ff;--ac:#4dffd2}}
 :root[data-theme="dark"]{--bg:#05070f;--fg:#dff3ff;--ac:#4dffd2}
-html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-body{display:flex;justify-content:center;align-items:center;min-height:100vh}
-#w{position:relative;width:min(100vw,960px);aspect-ratio:960/600}
-canvas{width:100%;height:100%;display:block;background:#05070f;border-radius:8px;cursor:crosshair}
+html,body{margin:0;background:#05070f;color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{display:flex;justify-content:center;align-items:center;height:100vh;height:100dvh;overflow:hidden}
+#w{position:relative;width:min(100vw,160vh);width:min(100vw,160dvh);aspect-ratio:960/600}
+canvas{width:100%;height:100%;display:block;background:#05070f;cursor:crosshair}
 #ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:rgba(3,6,14,.86);color:#dff3ff;border-radius:8px;padding:12px;overflow:auto}
 #ui.h{display:none}
 #ui.p{background:rgba(3,6,14,.72)}
@@ -132,7 +132,7 @@ st='menu';UI.className='';
 S.cfg=Object.assign({},DC,S.cfg);const c=S.cfg;
 const L=(k,n,a,b,st)=>`<label style="display:flex;gap:8px;align-items:center;justify-content:space-between"><span>${n} : <b id="v_${k}">${c[k]}</b></span><input type="range" min="${a}" max="${b}" step="${st}" value="${c[k]}" oninput="cf('${k}',+this.value)"></label>`;
 UI.innerHTML=`<h1 style="font-size:clamp(20px,4vw,32px)">Mode personnalisé</h1>
-<div style="display:flex;flex-direction:column;gap:6px;width:min(460px,92%);font-size:13px;text-align:left">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 18px;width:96%;font-size:13px;text-align:left;align-items:start"><div style="display:flex;flex-direction:column;gap:6px">
 <label><input type="checkbox" ${c.caps?'checked':''} onchange="cf('caps',this.checked);capG();cfgScreen()"> Plafonds sur les pouvoirs</label>
 <label><input type="checkbox" ${c.shot!==false?'checked':''} onchange="cf('shot',this.checked);document.getElementById('shw').style.display=this.checked?'none':'block'"> Attaque de départ (tir automatique)</label>
 <div id="shw" style="display:${c.shot===false?'block':'none'};color:#ff5d73">⚠ Attention : si vous désactivez l’attaque de tir de départ sans aucun bonus, vous ne pourrez pas faire de dégâts.</div>
@@ -140,9 +140,9 @@ ${L('d','Montée de la difficulté (×)',.25,3,.25)}${L('n','Nombre d’ennemis 
 ${L('bf','Boss toutes les N salles (0 = aucun)',0,10,1)}
 <label style="display:flex;justify-content:space-between"><span>Types de boss</span><select onchange="cf('bt',this.value)"><option value="all" ${c.bt=='all'?'selected':''}>Tous</option><option value="solo" ${c.bt=='solo'?'selected':''}>Solo seulement</option><option value="duo" ${c.bt=='duo'?'selected':''}>Duo seulement</option></select></label>
 ${L('hp','PV du joueur (×)',.5,5,.25)}${L('pd','Dégâts du joueur (×)',.5,5,.25)}${L('pc','Pouvoirs proposés par salle',2,9,1)}${L('hl','Soin entre les salles (%)',0,100,5)}
-<b style="margin-top:6px">Bonus de départ (niveau voulu : limité si les plafonds sont activés, sinon 99 max ; -1 = bonus désactivé, jamais proposé)</b>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;max-height:260px;overflow:auto;padding-right:4px">${UP.map((u,i)=>`<label title="${u[1]}" style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span>${u[0]} <small style="opacity:.6">(max ${lim(u)})</small><br><small style="opacity:.8;color:#ffd166">${u[1]}</small></span><input type="number" min="-1" max="${lim(u)}" value="${(c.gift||{})[u[0]]||0}" style="width:54px" onchange="gf(${i},this.value);this.value=(S.cfg.gift[UP[${i}][0]]||0)"></label>`).join('')}</div>
-</div>
+</div><div style="display:flex;flex-direction:column;gap:6px"><b>Bonus de départ (niveau voulu : limité si les plafonds sont activés, sinon 99 max ; -1 = bonus désactivé, jamais proposé)</b>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;max-height:330px;overflow:auto;padding-right:4px">${UP.map((u,i)=>`<label title="${u[1]}" style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span>${u[0]} <small style="opacity:.6">(max ${lim(u)})</small><br><small style="opacity:.8;color:#ffd166">${u[1]}</small></span><input type="number" min="-1" max="${lim(u)}" value="${(c.gift||{})[u[0]]||0}" style="width:54px" onchange="gf(${i},this.value);this.value=(S.cfg.gift[UP[${i}][0]]||0)"></label>`).join('')}</div>
+</div></div>
 <div class="row"><button onclick="menu()">← Modes</button><button onclick="S.cfg=Object.assign({},DC);save();cfgScreen()">Réinitialiser</button><button onclick="CF=mkCF('pe');chars()" style="font-size:1.1em;padding:8px 22px">Continuer →</button></div>`;
 }
 const cost=k=>15*(S[k]+1);
@@ -477,6 +477,8 @@ shake*=.9;
 PB.style.display=st=='play'?'block':'none';
 requestAnimationFrame(loop);draw();
 }
+function fit(){const z=document.getElementById('w').clientWidth/960;UI.style.zoom=z;PB.style.zoom=z}
+addEventListener('resize',fit);fit();
 menu();
 requestAnimationFrame(loop);
 </script>
