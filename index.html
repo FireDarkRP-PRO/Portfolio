@@ -1,970 +1,505 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mon Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johnny Granger – Étudiant en développement informatique</title>
+<meta name="description" content="Portfolio de Johnny Granger, étudiant en développement informatique : projets, compétences, CV et contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg-top:#cfe4f7;
-    --bg-bottom:#eef6fb;
-    --bar-bg:linear-gradient(180deg,#ffffff,#e7eef5);
-    --bar-border:#c9d7e3;
-    --btn-bg:#ffffff;
-    --btn-border:#c3d2df;
-    --btn-shadow:rgba(70,100,130,0.25);
-    --text:#2c3e50;
-    --text-soft:#5b7185;
-    --card-title:#31465b;
-    --modal-bg:#ffffff;
-    --modal-text:#2c3e50;
-    --overlay:rgba(20,30,45,0.55);
-    --tile-empty-bg:rgba(255,255,255,0.45);
-    --tile-empty-border:rgba(120,145,170,0.45);
-  }
-  [data-theme="dark"]{
-    --bg-top:#161a24;
-    --bg-bottom:#0d0f16;
-    --bar-bg:linear-gradient(180deg,#2a3040,#1c202b);
-    --bar-border:#3a4152;
-    --btn-bg:#2f3646;
-    --btn-border:#454e63;
-    --btn-shadow:rgba(0,0,0,0.5);
-    --text:#e8edf4;
-    --text-soft:#9aa7b8;
-    --card-title:#e8edf4;
-    --modal-bg:#232838;
-    --modal-text:#e8edf4;
-    --overlay:rgba(0,0,0,0.7);
-    --tile-empty-bg:rgba(255,255,255,0.04);
-    --tile-empty-border:rgba(255,255,255,0.14);
-  }
+:root{
+  --paper:#F4F5FF; --ink:#0B1020; --blue:#3B4BFF; --pink:#FF4F8B; --yellow:#FFD23F; --mint:#2EE6A6; --orange:#FF7A3D;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+  --bord:3px solid var(--ink); --ombre:6px 6px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
 
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;height:100%;}
-  body{
-    font-family:'Nunito', sans-serif;
-    background:linear-gradient(160deg,var(--bg-top),var(--bg-bottom));
-    min-height:100vh;
-    color:var(--text);
-    transition:background 0.4s ease, color 0.4s ease;
-  }
-  h1,h2,h3,.brand{font-family:'Baloo 2', sans-serif;}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:var(--bord)}
+.top .wrap{display:flex;align-items:center;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
+.logo{font:800 1.3rem var(--display);text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:1.2rem;font-weight:600}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--pink)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;background:var(--yellow);color:var(--ink);border:var(--bord);border-radius:12px;box-shadow:4px 4px 0 var(--ink);font-weight:600;text-decoration:none;cursor:pointer;font-family:var(--body);font-size:1rem;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.bleu{background:var(--blue);color:#fff}
+.btn.blanc{background:#fff}
 
-  /* ---------- Barre du haut ---------- */
-  .topbar{
-    position:sticky;
-    top:0;
-    z-index:50;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:14px;
-    padding:10px 18px;
-    background:var(--bar-bg);
-    border-bottom:1px solid var(--bar-border);
-    box-shadow:0 4px 14px rgba(30,50,70,0.12);
-  }
-  .topbar-group{
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .icon-btn{
-    width:46px;
-    height:46px;
-    border-radius:14px;
-    border:1px solid var(--btn-border);
-    background:var(--btn-bg);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    box-shadow:0 3px 6px var(--btn-shadow), inset 0 1px 0 rgba(255,255,255,0.6);
-    transition:transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .icon-btn:hover{ transform:translateY(-2px); }
-  .icon-btn:active{ transform:translateY(0px) scale(0.95); }
-  .icon-btn svg{ width:24px; height:24px; }
-  [data-theme="dark"] .icon-btn svg{ stroke:#e8edf4; }
-  .icon-btn svg{ stroke:#3c556e; }
+.hero{background:var(--blue);color:#fff;border-bottom:var(--bord);position:relative;overflow:hidden}
+.hero .wrap{padding-top:clamp(3rem,8vw,6rem);padding-bottom:clamp(3rem,8vw,5.5rem);position:relative;z-index:1}
+.hero .bonjour{font:500 1.3rem var(--display);margin:0 0 .5rem}
+.hero h1{font:800 clamp(3.2rem,11vw,9rem)/.92 var(--display);letter-spacing:-.04em;margin:0}
+.hero .role{font:500 clamp(1.2rem,2.6vw,1.9rem)/1.3 var(--display);max-width:30ch;margin:1.5rem 0 2rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:1rem}
+.sticker{position:absolute;right:clamp(1rem,8vw,7rem);top:clamp(2rem,6vw,5rem);background:var(--mint);color:var(--ink);border:var(--bord);border-radius:50%;width:180px;height:180px;display:grid;place-items:center;text-align:center;font:800 1.05rem/1.15 var(--display);padding:1.1rem;transform:rotate(12deg);box-shadow:var(--ombre);animation:flotte 4s ease-in-out infinite}
+@keyframes flotte{50%{transform:rotate(6deg) translateY(-8px)}}
+.forme{position:absolute;border:var(--bord);z-index:0}
+.f1{width:120px;height:120px;background:var(--pink);border-radius:50%;right:-30px;bottom:30px}
+.f2{width:90px;height:90px;background:var(--yellow);transform:rotate(20deg);right:22%;bottom:-30px}
+.f3{width:0;height:0;border:0;border-left:45px solid transparent;border-right:45px solid transparent;border-bottom:80px solid var(--orange);right:36%;top:40%;opacity:.9}
 
-  .brand{
-    font-size:1.05rem;
-    font-weight:700;
-    color:var(--text);
-    letter-spacing:0.3px;
-    white-space:nowrap;
-  }
-  .brand span{ color:#4a90d9; }
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+h2{font:800 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.03em;margin:0 0 2rem}
+h2 mark{background:var(--pink);color:#fff;padding:0 .3em;border:var(--bord);border-radius:10px;display:inline-block;transform:rotate(-1.5deg)}
+.apropos .grille2{display:grid;grid-template-columns:1.6fr 1fr;gap:2.5rem;align-items:start}
+.intro{font:500 clamp(1.5rem,3vw,2.3rem)/1.2 var(--display);letter-spacing:-.02em;margin:0 0 1rem}
+.fiche{background:#fff;border:var(--bord);border-radius:18px;box-shadow:var(--ombre);padding:1.4rem;display:grid;gap:.7rem}
+.fiche h3{margin:0;font:800 1.3rem var(--display)}
+.fiche ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.fiche li{display:flex;gap:.7rem;border-bottom:2px dashed var(--ink);padding-bottom:.45rem;word-break:break-word}
+.fiche li b{min-width:5.5rem}
+.fiche a{font-weight:600}
+.chiffres{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}
+.chiffres div{background:var(--mint);border:var(--bord);border-radius:14px;padding:.6rem 1rem;font-weight:600}
+.chiffres b{font:800 1.8rem var(--display);display:block;line-height:1.1}
 
-  /* ---------- Grille de projets ---------- */
-  main{
-    padding:34px 26px 60px;
-    max-width:1200px;
-    margin:0 auto;
-  }
-  .grid{
-    display:grid;
-    gap:26px;
-    grid-template-columns:repeat(var(--cols,4), 1fr);
-    transition:gap 0.3s ease;
-  }
-  .tile{
-    background:none;
-    border:none;
-    padding:0;
-    cursor:pointer;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:10px;
-    font-family:inherit;
-    color:inherit;
-  }
-  .tile-face{
-    width:100%;
-    aspect-ratio:1/1;
-    border-radius:26%;
-    position:relative;
-    overflow:hidden;
-    box-shadow:0 8px 18px rgba(20,35,55,0.28), inset 0 2px 3px rgba(255,255,255,0.35);
-    transition:transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .tile:hover .tile-face{
-    transform:translateY(-4px) scale(1.03);
-    box-shadow:0 14px 24px rgba(20,35,55,0.34), inset 0 2px 3px rgba(255,255,255,0.4);
-  }
-  .tile-face img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-  }
-  .tile-face::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0) 45%);
-    pointer-events:none;
-  }
-  .tile-title{
-    font-family:'Baloo 2', sans-serif;
-    font-size:0.92rem;
-    font-weight:600;
-    color:var(--card-title);
-    text-align:center;
-    line-height:1.2;
-  }
+.filtres{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.filtres button{font:600 .95rem var(--body);padding:.4rem 1rem;border-radius:99px;border:var(--bord);background:#fff;color:var(--ink);cursor:pointer}
+.filtres button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.8rem}
+.projet{border:var(--bord);border-radius:20px;box-shadow:var(--ombre);overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:transform .15s,box-shadow .15s}
+.projet:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:9px 9px 0 var(--ink)}
+.projet .img{aspect-ratio:4/3;border-bottom:var(--bord);display:grid;place-items:center;font:800 4.5rem var(--display);letter-spacing:-.05em;overflow:hidden}
+.projet .img img{width:100%;height:100%;object-fit:cover}
+.c0 .img{background:var(--pink);color:#fff}.c1 .img{background:var(--mint)}.c2 .img{background:var(--orange)}.c3 .img{background:var(--blue);color:#fff}.c4 .img{background:var(--yellow)}
+.projet .corps{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.projet h3{margin:0;font:800 1.35rem var(--display)}
+.projet p{margin:0;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tags span{font-size:.8rem;font-weight:600;border:2px solid var(--ink);border-radius:99px;padding:.05rem .6rem}
+.liens{display:flex;gap:.6rem;flex-wrap:wrap}
+.liens a{font-weight:600;font-size:.9rem;border:var(--bord);border-radius:10px;padding:.3rem .8rem;text-decoration:none;background:var(--yellow)}
+.liens a:hover{background:var(--ink);color:#fff}
 
-  /* cases vides (emplacements de projets à venir) */
-  .tile-empty{ cursor:default; }
-  .tile-empty .tile-face{
-    background:var(--tile-empty-bg);
-    border:2px dashed var(--tile-empty-border);
-    box-shadow:none;
-  }
-  .tile-empty .tile-face::after{ content:none; }
-  .tile-empty:hover .tile-face{
-    transform:none;
-    box-shadow:none;
-  }
+.comp-fond{background:var(--ink);color:#fff;border-top:var(--bord);border-bottom:var(--bord)}
+.competences{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem}
+.competences h3{font:800 1.4rem var(--display);margin:0 0 .8rem;color:var(--yellow)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips span{border:2px solid #fff;border-radius:99px;padding:.25rem .85rem;font-weight:600;transition:background .15s,color .15s}
+.chips span:hover{background:var(--mint);color:var(--ink);border-color:var(--mint)}
 
-  /* densité de grille */
-  main[data-density="grand"]  .grid{ --cols:3; }
-  main[data-density="moyen"]  .grid{ --cols:4; }
-  main[data-density="petit"]  .grid{ --cols:6; }
+.parcours{list-style:none;margin:0;padding:0 0 0 2rem;border-left:5px solid var(--ink);display:grid;gap:2rem}
+.parcours li{position:relative;background:#fff;border:var(--bord);border-radius:16px;padding:1rem 1.3rem;box-shadow:5px 5px 0 var(--ink)}
+.parcours li::before{content:"";position:absolute;left:-2.95rem;top:1.3rem;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--pink);border:var(--bord)}
+.parcours time{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:99px;padding:0 .7rem;font-weight:600;font-size:.85rem}
+.parcours h3{margin:.4rem 0 .1rem;font:800 1.25rem var(--display)}
+.parcours p{margin:0}
 
-  @media (max-width:900px){
-    main[data-density="grand"]  .grid{ --cols:2; }
-    main[data-density="moyen"]  .grid{ --cols:3; }
-    main[data-density="petit"]  .grid{ --cols:4; }
-  }
-  @media (max-width:560px){
-    main .grid{ --cols:2 !important; }
-    .brand{ display:none; }
-  }
+.loisirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem}
+.loisir{background:#fff;border:var(--bord);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:1rem 1.2rem}
+.loisir h3{margin:0 0 .5rem;font:800 1.2rem var(--display)}
+.loisir ul{margin:0;padding-left:1.1rem}
+.loisir li span{color:#5A6075;font-size:.92rem}
+.pdf-cadre{background:var(--mint);border:var(--bord);border-radius:20px;box-shadow:var(--ombre);padding:1rem}
+.pdf{width:100%;height:80vh;min-height:520px;border:var(--bord);border-radius:12px;background:#fff;display:block}
+.pdf-barre{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:1rem}
 
-  /* ---------- Modales ---------- */
-  .overlay{
-    position:fixed;
-    inset:0;
-    background:var(--overlay);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    z-index:100;
-    opacity:0;
-    pointer-events:none;
-    transition:opacity 0.25s ease;
-  }
-  .overlay.active{ opacity:1; pointer-events:auto; }
+.contact{background:var(--pink);color:#fff;border-top:var(--bord)}
+.contact h2 mark{background:var(--yellow);color:var(--ink)}
+.contact p{font:500 1.5rem/1.3 var(--display);max-width:28ch}
+.contact .actions{display:flex;flex-wrap:wrap;gap:1rem}
+footer{background:var(--ink);color:#fff;padding:1.5rem 0;font-size:.9rem}
 
-  .modal{
-    background:var(--modal-bg);
-    color:var(--modal-text);
-    border-radius:20px;
-    max-width:560px;
-    width:100%;
-    max-height:85vh;
-    overflow-y:auto;
-    box-shadow:0 20px 50px rgba(0,0,0,0.35);
-    transform:translateY(18px) scale(0.97);
-    transition:transform 0.25s ease;
-  }
-  .overlay.active .modal{ transform:translateY(0) scale(1); }
+/* Bouton enflammé + fenêtre des jeux (affichés via le code caché) */
+.fire-fab{position:fixed;right:18px;top:50%;z-index:60;width:62px;height:78px;border:none;border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;background:radial-gradient(circle at 50% 80%,#5a1a05 0%,#240a06 70%);box-shadow:0 0 18px 4px rgba(255,120,20,.65),0 0 46px 10px rgba(255,60,0,.35),inset 0 -6px 14px rgba(255,140,30,.35);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;transform:translateY(-50%)}
+.fire-fab.show{display:flex;animation:fire-ignite .9s cubic-bezier(.2,1.4,.4,1) both,fire-glow 1.6s ease-in-out .9s infinite alternate}
+.fire-fab.hide{animation:fire-out .4s ease-in both;pointer-events:none}
+.fire-fab:hover{transform:translateY(-50%) scale(1.08)}
+.fire-fab svg{width:40px;height:52px;overflow:visible}
+.flame-outer{transform-origin:50% 100%;animation:flicker .7s ease-in-out infinite alternate}
+.flame-inner{transform-origin:50% 100%;animation:flicker .5s ease-in-out infinite alternate-reverse}
+@keyframes flicker{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.08) skewX(-3deg)}100%{transform:scale(1.04,.95) skewX(3deg)}}
+@keyframes fire-glow{from{box-shadow:0 0 14px 3px rgba(255,120,20,.55),0 0 36px 8px rgba(255,60,0,.28),inset 0 -6px 14px rgba(255,140,30,.3)}to{box-shadow:0 0 24px 6px rgba(255,150,30,.8),0 0 60px 14px rgba(255,70,0,.45),inset 0 -6px 18px rgba(255,160,40,.45)}}
+@keyframes fire-ignite{0%{opacity:0;transform:translateY(-50%) translateX(60px) scale(.2)}100%{opacity:1;transform:translateY(-50%) translateX(0) scale(1)}}
+@keyframes fire-out{0%{opacity:1;transform:translateY(-50%) scale(1)}100%{opacity:0;transform:translateY(-50%) translateX(40px) scale(.2)}}
+.overlay{position:fixed;inset:0;background:rgba(11,16,32,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.active{opacity:1;pointer-events:auto}
+.modal{background:var(--paper);border:var(--bord);border-radius:20px;box-shadow:var(--ombre);max-width:520px;width:100%;max-height:85vh;overflow:auto}
+.games-head{padding:1.2rem 1.5rem;background:linear-gradient(160deg,#ff9a1f,#e8340c);color:#fff;border-bottom:var(--bord);display:flex;align-items:center;gap:.8rem}
+.games-head svg{width:28px;height:36px;flex:none}
+.games-head h2{margin:0;font-size:1.5rem}
+.games-head small{display:block;opacity:.9;font-size:.85rem}
+.games-list{padding:1.2rem;display:grid;gap:.7rem}
+.game-row{display:flex;align-items:center;gap:.9rem;padding:.6rem .9rem;border:var(--bord);border-radius:14px;background:#fff;text-decoration:none;font:800 1.05rem var(--display);box-shadow:3px 3px 0 var(--ink)}
+.game-row:hover{background:var(--yellow)}
+.game-icon{width:42px;height:42px;border:var(--bord);border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
+.game-name{flex:1;word-break:break-word}
+.games-status{text-align:center;padding:1.2rem}
+.games-foot{padding:0 1.2rem 1.2rem;text-align:center}
 
-  .profile-modal{ max-width:640px; }
-  .modal-image{
-    width:100%;
-    aspect-ratio:16/9;
-    object-fit:cover;
-    border-radius:20px 20px 0 0;
-  }
-  .modal-body{ padding:24px 26px 28px; }
-  .modal-body h2{ margin:0 0 6px; font-size:1.4rem; }
-  .modal-tag{
-    display:inline-block;
-    font-size:0.75rem;
-    font-weight:700;
-    color:#4a90d9;
-    background:rgba(74,144,217,0.12);
-    padding:4px 10px;
-    border-radius:20px;
-    margin-bottom:12px;
-  }
-  .modal-body p{ line-height:1.55; color:var(--text-soft); margin:0 0 20px; }
-  .modal-actions{ display:flex; gap:10px; align-items:center; justify-content:space-between; }
-  .btn-primary{
-    background:#4a90d9;
-    color:#fff;
-    border:none;
-    padding:11px 22px;
-    border-radius:12px;
-    font-family:'Baloo 2', sans-serif;
-    font-weight:600;
-    font-size:0.95rem;
-    cursor:pointer;
-    text-decoration:none;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    transition:background 0.15s ease, transform 0.15s ease;
-  }
-  .btn-primary:hover{ background:#3d7cc0; transform:translateY(-1px); }
-  .btn-close{
-    background:none;
-    border:none;
-    color:var(--text-soft);
-    font-size:0.9rem;
-    cursor:pointer;
-    font-family:'Nunito', sans-serif;
-  }
-
-  /* Fiche info perso */
-  .profile-modal .modal-body{ text-align:center; padding-top:34px; }
-  .profile-avatar{
-    width:96px; height:96px;
-    border-radius:50%;
-    margin:0 auto 14px;
-    background:linear-gradient(160deg,#8fc7f0,#4a90d9);
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:0 6px 16px rgba(74,144,217,0.4);
-    overflow:hidden;
-  }
-  .profile-avatar svg{ width:48px; height:48px; stroke:#fff; }
-  .profile-avatar img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-  }
-  .profile-modal h2{ margin-bottom:2px; }
-  .profile-role{ color:#4a90d9; font-weight:700; font-size:0.9rem; margin-bottom:16px; }
-  .profile-bio{ text-align:left; margin-bottom:18px; }
-  .profile-skills{
-    margin-bottom:22px;
-  }
-  .skill-chip{
-    background:rgba(74,144,217,0.12);
-    color:#4a90d9;
-    font-size:0.78rem;
-    font-weight:700;
-    padding:6px 12px;
-    border-radius:20px;
-  }
-  .profile-links{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
-  .profile-links a{
-    color:#4a90d9;
-    text-decoration:none;
-    font-weight:700;
-    font-size:0.88rem;
-    border:1px solid rgba(74,144,217,0.35);
-    padding:8px 16px;
-    border-radius:12px;
-    transition:background 0.15s ease;
-  }
-  .skills-category{ text-align:left; margin-bottom:14px; }
-  .skills-category:last-child{ margin-bottom:0; }
-  .skills-category-label{
-    font-size:0.78rem;
-    font-weight:700;
-    color:var(--text-soft);
-    margin-bottom:6px;
-  }
-  .skills-chips{ display:flex; flex-wrap:wrap; gap:8px; }
-  .profile-links a:hover{ background:rgba(74,144,217,0.1); }
-  .profile-links .contact-text{
-    color:var(--text-soft);
-    font-size:0.85rem;
-    font-weight:600;
-    padding:8px 4px;
-  }
-
-  footer{
-    text-align:center;
-    padding:20px;
-    color:var(--text-soft);
-    font-size:0.8rem;
-  }
-
-  /* ---------- Code secret : bouton enflammé + panneau des jeux IA ---------- */
-  .fire-fab{
-    position:fixed;
-    right:18px;
-    top:50%;
-    z-index:60;
-    width:62px;
-    height:78px;
-    border:none;
-    border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;
-    background:radial-gradient(circle at 50% 80%, #5a1a05 0%, #240a06 70%);
-    box-shadow:0 0 18px 4px rgba(255,120,20,0.65), 0 0 46px 10px rgba(255,60,0,0.35), inset 0 -6px 14px rgba(255,140,30,0.35);
-    cursor:pointer;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:0;
-    transform:translateY(-50%);
-  }
-  .fire-fab.show{
-    display:flex;
-    animation:fire-ignite 0.9s cubic-bezier(.2,1.4,.4,1) both, fire-glow 1.6s ease-in-out 0.9s infinite alternate;
-  }
-  .fire-fab.hide{ animation:fire-out 0.4s ease-in both; pointer-events:none; }
-  .fire-fab:hover{ transform:translateY(-50%) scale(1.08); }
-  .fire-fab:active{ transform:translateY(-50%) scale(0.95); }
-  .fire-fab svg{ width:40px; height:52px; overflow:visible; }
-  .flame-outer{ transform-origin:50% 100%; animation:flame-flicker 0.7s ease-in-out infinite alternate; }
-  .flame-inner{ transform-origin:50% 100%; animation:flame-flicker 0.5s ease-in-out infinite alternate-reverse; }
-  .ember{
-    position:absolute;
-    bottom:60%;
-    width:5px; height:5px;
-    border-radius:50%;
-    background:#ffb347;
-    box-shadow:0 0 6px 2px rgba(255,150,40,0.8);
-    opacity:0;
-    pointer-events:none;
-    animation:ember-rise 2.2s ease-out infinite;
-  }
-  .ember:nth-child(2){ left:30%; animation-delay:0.6s; width:4px; height:4px; }
-  .ember:nth-child(3){ left:62%; animation-delay:1.2s; }
-  .ember:nth-child(4){ left:46%; animation-delay:1.7s; width:3px; height:3px; }
-  @keyframes flame-flicker{
-    0%  { transform:scale(1,1) skewX(0deg); }
-    50% { transform:scale(0.94,1.08) skewX(-3deg); }
-    100%{ transform:scale(1.04,0.95) skewX(3deg); }
-  }
-  @keyframes fire-glow{
-    from{ box-shadow:0 0 14px 3px rgba(255,120,20,0.55), 0 0 36px 8px rgba(255,60,0,0.28), inset 0 -6px 14px rgba(255,140,30,0.3); }
-    to  { box-shadow:0 0 24px 6px rgba(255,150,30,0.8), 0 0 60px 14px rgba(255,70,0,0.45), inset 0 -6px 18px rgba(255,160,40,0.45); }
-  }
-  @keyframes fire-ignite{
-    0%  { opacity:0; transform:translateY(-50%) translateX(60px) scale(0.2); }
-    100%{ opacity:1; transform:translateY(-50%) translateX(0) scale(1); }
-  }
-  @keyframes fire-out{
-    0%  { opacity:1; transform:translateY(-50%) scale(1); }
-    100%{ opacity:0; transform:translateY(-50%) translateX(40px) scale(0.2); }
-  }
-  @keyframes ember-rise{
-    0%  { opacity:0; transform:translate(0,0); }
-    15% { opacity:1; }
-    100%{ opacity:0; transform:translate(-14px,-48px); }
-  }
-
-  .games-modal{ max-width:520px; }
-  .games-head{
-    padding:22px 26px 16px;
-    background:linear-gradient(160deg,#ff9a1f,#e8340c);
-    color:#fff;
-    border-radius:20px 20px 0 0;
-    display:flex;
-    align-items:center;
-    gap:12px;
-  }
-  .games-head svg{ width:30px; height:38px; flex:none; }
-  .games-head h2{ margin:0; font-size:1.35rem; }
-  .games-head small{ display:block; opacity:0.85; font-family:'Nunito',sans-serif; font-size:0.8rem; }
-  .games-list{ padding:16px 20px 6px; display:flex; flex-direction:column; gap:10px; }
-  .game-row{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    padding:10px 14px;
-    border-radius:16px;
-    border:1px solid var(--btn-border);
-    background:var(--btn-bg);
-    color:var(--text);
-    text-decoration:none;
-    box-shadow:0 3px 6px var(--btn-shadow);
-    transition:transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .game-row:hover{ transform:translateY(-2px); box-shadow:0 6px 12px var(--btn-shadow); }
-  .game-icon{
-    width:44px; height:44px;
-    border-radius:26%;
-    flex:none;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Baloo 2',sans-serif;
-    font-weight:800;
-    font-size:1.2rem;
-    color:#fff;
-    box-shadow:inset 0 2px 3px rgba(255,255,255,0.35);
-  }
-  .game-name{
-    font-family:'Baloo 2',sans-serif;
-    font-weight:600;
-    font-size:1rem;
-    flex:1;
-    word-break:break-word;
-  }
-  .game-row svg{ width:18px; height:18px; stroke:var(--text-soft); flex:none; }
-  .games-status{ text-align:center; color:var(--text-soft); padding:22px 10px; line-height:1.5; }
-  .games-foot{ padding:10px 26px 22px; text-align:center; }
-
-  @media (max-width:560px){
-    .fire-fab{ right:10px; width:54px; height:68px; }
-  }
+@media (max-width:860px){
+  .top nav{display:none}
+  .apropos .grille2{grid-template-columns:1fr}
+  .sticker{width:120px;height:120px;font-size:.8rem;top:1rem;right:1rem}
+}
 </style>
 </head>
-<body data-theme="light">
+<body>
 
-<div class="topbar">
-  <div class="topbar-group">
-    <!-- Soleil : mode nuit / jour -->
-    <button class="icon-btn" id="theme-toggle" title="Mode nuit / jour" aria-label="Changer le mode d'affichage">
-      <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
-    </button>
-    <!-- Grille plus grande (moins de projets par ligne) -->
-    <button class="icon-btn" id="size-up" title="Agrandir les projets" aria-label="Agrandir les vignettes">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
-        <rect x="13" y="4" width="7" height="7" rx="1.5"></rect>
-        <rect x="4" y="13" width="7" height="7" rx="1.5"></rect>
-        <rect x="13" y="13" width="7" height="7" rx="1.5"></rect>
-      </svg>
-    </button>
-    <!-- Grille plus petite (plus de projets par ligne) -->
-    <button class="icon-btn" id="size-down" title="Voir plus de projets à la fois" aria-label="Réduire les vignettes">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="4" height="4" rx="1"></rect>
-        <rect x="10" y="3" width="4" height="4" rx="1"></rect>
-        <rect x="17" y="3" width="4" height="4" rx="1"></rect>
-        <rect x="3" y="10" width="4" height="4" rx="1"></rect>
-        <rect x="10" y="10" width="4" height="4" rx="1"></rect>
-        <rect x="17" y="10" width="4" height="4" rx="1"></rect>
-        <rect x="3" y="17" width="4" height="4" rx="1"></rect>
-        <rect x="10" y="17" width="4" height="4" rx="1"></rect>
-        <rect x="17" y="17" width="4" height="4" rx="1"></rect>
-      </svg>
-    </button>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" id="logo"></a>
+    <nav aria-label="Sections">
+      <a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#loisirs">Loisirs</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" id="dl-top" href="#" download>Télécharger le portfolio</a>
   </div>
+</header>
 
-  <div class="brand">Mon <span>Portfolio</span></div>
-
-  <div class="topbar-group">
-    <!-- Infos personnelles -->
-    <button class="icon-btn" id="profile-btn" title="Mes informations" aria-label="Voir mes informations personnelles">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="8" r="4"></circle>
-        <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-      </svg>
-    </button>
+<div class="hero">
+  <div class="forme f1"></div><div class="forme f2"></div><div class="forme f3"></div>
+  <div class="sticker" id="sticker"></div>
+  <div class="wrap">
+    <p class="bonjour">Salut, moi c’est</p>
+    <h1 id="nom"></h1>
+    <p class="role" id="titre"></p>
+    <div class="actions">
+      <a class="btn" id="dl-hero" href="#" download>Télécharger le portfolio</a>
+      <a class="btn blanc" id="dl-cv" href="#" download>Télécharger mon CV</a>
+      <a class="btn blanc" href="#projets">Voir mes projets</a>
+    </div>
   </div>
 </div>
 
-<main data-density="moyen">
-  <div class="grid" id="project-grid"></div>
+<main>
+  <section class="apropos" id="apropos">
+    <div class="wrap grille2">
+      <div>
+        <p class="intro" id="intro"></p>
+        <p id="bio" style="max-width:62ch"></p>
+        <div class="chiffres" id="chiffres"></div>
+      </div>
+      <aside class="fiche" aria-label="Informations personnelles">
+        <h3>Infos rapides</h3>
+        <ul id="infos"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="projets" style="padding-top:0">
+    <div class="wrap">
+      <h2>Mes <mark>projets</mark></h2>
+      <div class="filtres" id="filtres" role="group" aria-label="Filtrer les projets"></div>
+      <div class="grille" id="grille"></div>
+    </div>
+  </section>
+
+  <section class="comp-fond" id="competences">
+    <div class="wrap">
+      <h2>Mes <mark>compétences</mark></h2>
+      <div class="competences" id="competences-liste"></div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="wrap">
+      <h2>Mon <mark>parcours</mark></h2>
+      <ol class="parcours" id="parcours-liste"></ol>
+    </div>
+  </section>
+
+  <section id="loisirs" style="padding-top:0">
+    <div class="wrap">
+      <h2>Mes <mark>loisirs</mark></h2>
+      <div class="loisirs" id="loisirs-liste"></div>
+    </div>
+  </section>
+
+  <section id="portfolio" style="padding-top:0">
+    <div class="wrap">
+      <h2>Mon <mark>portfolio</mark></h2>
+      <div class="pdf-cadre">
+        <iframe class="pdf" id="pdf" title="Portfolio en PDF"></iframe>
+        <div class="pdf-barre">
+          <a class="btn bleu" id="dl-pdf" href="#" download>Télécharger le PDF</a>
+          <a class="btn blanc" id="pdf-lien" href="#" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>On <mark>discute</mark> ?</h2>
+      <p>Un stage, un projet ? Écrivez-moi, je réponds vite.</p>
+      <div class="actions" id="contact-actions"></div>
+    </div>
+  </section>
 </main>
+<footer><div class="wrap">© <span id="annee"></span> – <span id="pied"></span></div></footer>
 
-<footer>Cliquez sur un projet pour en savoir plus.</footer>
-
-<!-- Modale détail projet -->
-<div class="overlay" id="project-overlay">
-  <div class="modal" id="project-modal">
-    <img class="modal-image" id="modal-image" src="" alt="">
-    <div class="modal-body">
-      <span class="modal-tag" id="modal-tag"></span>
-      <h2 id="modal-title"></h2>
-      <p id="modal-desc"></p>
-      <div class="modal-actions">
-        <button class="btn-close" data-close>Fermer</button>
-        <a class="btn-primary" id="modal-link" href="#" target="_blank" rel="noopener">
-          Voir plus
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 17 17 7"></path><path d="M7 7h10v10"></path>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Modale infos personnelles -->
-<div class="overlay" id="profile-overlay">
-  <div class="modal profile-modal">
-    <div class="modal-body">
-      <div class="profile-avatar" id="profile-avatar"></div>
-      <h2 id="profile-name"></h2>
-      <div class="profile-role" id="profile-role"></div>
-      <p class="profile-bio" id="profile-bio"></p>
-      <div class="profile-skills" id="profile-skills"></div>
-      <div class="profile-links" id="profile-contact"></div>
-      <div style="margin-top:22px;">
-        <button class="btn-close" data-close>Fermer</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<!-- Code secret : bouton enflammé (apparaît en tapant "****") -->
+<!-- Bouton enflammé : invisible tant que la saisie cachée n’a pas été faite -->
 <button class="fire-fab" id="fire-fab" title="Jeux IA" aria-label="Afficher les jeux IA">
   <svg viewBox="0 0 24 32" aria-hidden="true">
     <defs>
-      <linearGradient id="flameOuter" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#ff3b00"/>
-        <stop offset="0.6" stop-color="#ff8a00"/>
-        <stop offset="1" stop-color="#ffd23f"/>
-      </linearGradient>
-      <linearGradient id="flameInner" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#ffb000"/>
-        <stop offset="1" stop-color="#fff7b0"/>
-      </linearGradient>
+      <linearGradient id="fo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3b00"/><stop offset=".6" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
+      <linearGradient id="fi" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb000"/><stop offset="1" stop-color="#fff7b0"/></linearGradient>
     </defs>
-    <path class="flame-outer" fill="url(#flameOuter)" d="M12 1c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1.5-5 3-7 .3 2 1.2 3 2 3.5C10 9 10.5 5 12 1z"/>
-    <path class="flame-inner" fill="url(#flameInner)" d="M12 15c.6 2.4 3.5 3.6 3.5 6.5a3.5 3.5 0 0 1-7 0c0-1.6.8-2.6 1.6-3.6.3 1 .7 1.4 1.1 1.7-.2-1.7.2-3.2.8-4.6z"/>
+    <path class="flame-outer" fill="url(#fo)" d="M12 1c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1.5-5 3-7 .3 2 1.2 3 2 3.5C10 9 10.5 5 12 1z"/>
+    <path class="flame-inner" fill="url(#fi)" d="M12 15c.6 2.4 3.5 3.6 3.5 6.5a3.5 3.5 0 0 1-7 0c0-1.6.8-2.6 1.6-3.6.3 1 .7 1.4 1.1 1.7-.2-1.7.2-3.2.8-4.6z"/>
   </svg>
-  <span class="ember" style="left:36%"></span>
-  <span class="ember"></span>
-  <span class="ember"></span>
-  <span class="ember"></span>
 </button>
 
-<!-- Modale jeux IA -->
 <div class="overlay" id="games-overlay">
-  <div class="modal games-modal">
+  <div class="modal">
     <div class="games-head">
-      <svg viewBox="0 0 24 32" aria-hidden="true">
-        <path fill="#fff" d="M12 1c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1.5-5 3-7 .3 2 1.2 3 2 3.5C10 9 10.5 5 12 1z"/>
-      </svg>
-      <div>
-        <h2>Jeux IA</h2>
-        <small>Les jeux du dossier ./IA</small>
-      </div>
+      <svg viewBox="0 0 24 32" aria-hidden="true"><path fill="#fff" d="M12 1c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1.5-5 3-7 .3 2 1.2 3 2 3.5C10 9 10.5 5 12 1z"/></svg>
+      <div><h2>Jeux IA</h2><small>Les jeux du dossier ./IA</small></div>
     </div>
     <div class="games-list" id="games-list"></div>
-    <div class="games-foot">
-      <button class="btn-close" data-close>Fermer</button>
-    </div>
+    <div class="games-foot"><button class="btn blanc" id="games-close" type="button">Fermer</button></div>
   </div>
 </div>
 
 <script>
-/* =========================================================
-   1) VOS PROJETS — modifiez / ajoutez des entrées ici
-   ========================================================= */
-const projects = [
-  {
-    title: "Jeux Pokémon",
-    tag: "Jeu web",
-    color1: "#cc0000", color2: "#3b4cca",
-    image: "./Image/Jeux-Pokemon.png",
-    description: "Jeux Pokémon est un site de mini-jeux Pokémon 100 % statique hébergé sur GitHub Pages, regroupant des jeux de devinettes (silhouette, cri, image pixelisée, description, caractéristiques), de réflexion (Pokédle, plus ou moins, types, intrus) et d'autres mini-jeux (Memory, shiny). Il est jouable en solo ou en multijoueur via un salon à code (PeerJS) avec des scores en direct.",
-    link: "https://firedarkrp-pro.github.io/PokemonGames/"
-  },
-  {
-    title: "Orlog",
-    tag: "Jeu web",
-    color1: "#2b8a84", color2: "#b8935a",
-    image: "./Image/Orlog.png",
-    description: "Orlog est une adaptation web du jeu de dés d'Assassin's Creed Valhalla, hébergée sur GitHub Pages, où deux joueurs s'affrontent à coups de dés et de faveurs divines jusqu'à ce que l'un tombe à 0 PV. Elle se joue en multijoueur avec un salon à code, en solo contre une IA ou avec un tutoriel guidé, dans trois modes (Débutant, Casual, Expert).",
-    link: "https://firedarkrp-pro.github.io/Orlog/"
-  },
-  {
-    title: "DuelFlow",
-    tag: "Jeu web",
-    color1: "#7a3cff", color2: "#5ee7ff",
-    image: "./Image/DuelFlow.png",
-    description: "Créez et personnalisez vos propres tournois avec des duels, des phases de groupes et des brackets Upper/Lower.",
-    link: "https://firedarkrp-pro.github.io/DuelFlow/"
-  },
-  {
-    title: "TD-Fuse By FireDarkRP",
-    tag: "Jeu web",
-    color1: "#7a3cff", color2: "#5ee7ff",
-    image: "./Image/TD-Fuse.png",
-    description: "Un tower defense où l'on fusionne des tours identiques pour les faire évoluer, avec météorites à ouvrir, bestiaire, index des tours et sauvegarde locale.",
-    link: "https://firedarkrp-pro.github.io/Tower-Defense-Fuse/"
-  },
-  {
-    title: "Starter à l'aveugle",
-    tag: "Site web",
-    color1: "#f5a623", color2: "#f76b1c",
-    image: "./Image/Starter.png",
-    description: "Un site interactif autour du choix de starter Pokémon 'à l'aveugle', avec structure de contenu et déploiement sur GitHub Pages.",
-    link: "https://firedarkrp-pro.github.io/Starter-l-aveugle/main/"
-  },
-];
-
-/* Nombre de cases vides affichées après vos projets (modifiable) */
-const floorCount = 3
-const emptySlotsCount = floorCount*6;
-
-/* =========================================================
-   2) Vos informations personnelles (fiche accessible via l'icône visage)
-   ========================================================= */
-const profile = {
-  name: "Johnny Granger",
-  role: "Recherche un stage de développeur informatique — à partir du 22 mars, 14 à 16 semaines",
-  bio: "Étudiant en développement informatique, je conçois aussi bien des sites web que des applications, avec une attention particulière portée à la gestion de projet, au travail en équipe et à la qualité du code.",
+/* =====================================================
+   ✏️  ZONE À MODIFIER : tout le contenu est ici
+   ===================================================== */
+const PROFIL = {
+  nom: "Johnny Granger",
+  titre: "Étudiant en développement informatique, à la recherche d’un stage de développeur",
+  dispo: "Stage dès le 22 mars (14 à 16 semaines)",
   age: "21 ans",
-  location: "Chemazé (53200)",
-  phone: "07 80 04 05 80",
+  ville: "Chemazé (53200)",
   email: "johnny.granger.pro@gmail.com",
-  photo: "Image/PP.png",
-  skills: {
-    "Langages de programmation": ["Java", "Python", "C", "Bash", "Kotlin", "Robotframework", "Prompt engineering", "Vibe coding", "IA (Prompt engineering et Vibe coding)"],
-    "Web": ["HTML & CSS", "PHP & Symfony", "JavaScript", "Express.js", "Node.js", "jQuery", "Bootstrap"],
-    "Bases de données": ["Conception (MCD, MLD, GDF)", "SQL & PL/SQL", "MongoDB", "SQLite", "Diagramme UML"],
-    "Interfaces graphiques": ["JavaFX", "Figma", "Canva"],
-    "IDE": ["IntelliJ IDEA", "VSCode", "Eclipse", "EduPython", "Notepad++"],
-    "Collaboration": ["Git & GitHub", "Git Flow", "Jira"],
-    "Gestion de projet": ["Cahier des charges", "GANTT & PERT", "Méthode Agile"],
-    "Autre": ["Droit du numérique", "Gestion d'entreprise", "Communication professionnelle"]
-  },
-  cv: "CV_Johnny_Granger.pdf"
+  tel: "07 80 04 05 80",
+  github: "https://github.com/firedarkrp-pro",
+  linkedin: "",
+  portfolioPdf: "portfolio.pdf",          // à placer à côté de index.html
+  cvPdf: "CV_Johnny_Granger.pdf",
+  accroche: "Je conçois des sites web et des applications, avec le souci du code propre et du travail d’équipe.",
+  bio: "Étudiant en développement informatique, je conçois aussi bien des sites web que des applications, avec une attention particulière portée à la gestion de projet, au travail en équipe et à la qualité du code."
 };
 
-function renderProfile(){
-  document.getElementById('profile-avatar').innerHTML = profile.photo
-    ? `<img src="${profile.photo}" alt="${profile.name}">`
-    : `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-         <circle cx="12" cy="8" r="4"></circle>
-         <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-       </svg>`;
+const PROJETS = [
+  { titre: "Jeux Pokémon", tags: ["Jeu web"], image: "./Image/Jeux-Pokemon.png", lien: "https://firedarkrp-pro.github.io/PokemonGames/", code: "",
+    description: "Site de mini-jeux Pokémon : devinettes (silhouette, cri, image pixelisée), réflexion (Pokédle, types, intrus) et Memory. Jouable en solo ou en multijoueur via un salon à code (PeerJS) avec scores en direct." },
+  { titre: "Orlog", tags: ["Jeu web"], image: "./Image/Orlog.png", lien: "https://firedarkrp-pro.github.io/Orlog/", code: "",
+    description: "Adaptation web du jeu de dés d’Assassin’s Creed Valhalla. Multijoueur avec salon à code, solo contre une IA ou tutoriel guidé, en trois modes : Débutant, Casual et Expert." },
+  { titre: "DuelFlow", tags: ["Jeu web"], image: "./Image/DuelFlow.png", lien: "https://firedarkrp-pro.github.io/DuelFlow/", code: "",
+    description: "Créez et personnalisez vos propres tournois avec des duels, des phases de groupes et des brackets Upper/Lower." },
+  { titre: "TD-Fuse By FireDarkRP", tags: ["Jeu web"], image: "./Image/TD-Fuse.png", lien: "https://firedarkrp-pro.github.io/Tower-Defense-Fuse/", code: "",
+    description: "Tower defense où l’on fusionne des tours identiques pour les faire évoluer, avec météorites à ouvrir, bestiaire, index des tours et sauvegarde locale." },
+  { titre: "Starter à l’aveugle", tags: ["Site web"], image: "./Image/Starter.png", lien: "https://firedarkrp-pro.github.io/Starter-l-aveugle/main/", code: "",
+    description: "Site interactif autour du choix d’un starter Pokémon « à l’aveugle », déployé sur GitHub Pages." }
+  // code = lien du dépôt GitHub (optionnel, affiche un bouton « Code source »)
+];
 
-  document.getElementById('profile-name').textContent = profile.name;
-  document.getElementById('profile-role').textContent = profile.role;
-  document.getElementById('profile-bio').textContent = profile.bio;
+const COMPETENCES = {
+  "Langages de programmation": ["Java", "Python", "C", "Bash", "Kotlin", "Robotframework", "Prompt engineering", "Vibe coding"],
+  "Web": ["HTML & CSS", "PHP & Symfony", "JavaScript", "Express.js", "Node.js", "jQuery", "Bootstrap"],
+  "Bases de données": ["Conception (DD, GDF, MCD, MLD)", "SQL & PL/SQL", "MongoDB", "SQLite", "Diagramme UML"],
+  "Interfaces graphiques": ["JavaFX", "Figma", "Canva"],
+  "IDE": ["IntelliJ IDEA", "VSCode", "Eclipse", "EduPython", "Notepad++"],
+  "Collaboration": ["Git & GitHub", "Git Flow", "Jira"],
+  "Gestion de projet": ["Cahier des charges", "Diagramme UML", "GANTT & PERT", "Méthode Agile"],
+  "Autre": ["Droit du numérique", "Gestion d’entreprise", "Communication professionnelle"]
+};
 
-  document.getElementById('profile-skills').innerHTML =
-    Object.entries(profile.skills).map(([category, list]) => `
-      <div class="skills-category">
-        <div class="skills-category-label">${category}</div>
-        <div class="skills-chips">
-          ${list.map(s => `<span class="skill-chip">${s}</span>`).join('')}
+const LOISIRS = {
+  "Jeux vidéo": [["Rocket League", "travail d’équipe"], ["Clair Obscur: Expedition 33", "persévérance"]],
+  "Échecs": [["Parties et réflexion", "capacité d’analyse"]],
+  "Jeux de société": [["De tous types", "communication, analyse, réflexion, créativité"]],
+  "Jeux de rôle": [["JDR, D&D, etc.", "communication, analyse, réflexion, créativité"]]
+};
+
+const PARCOURS = [
+  { date: "En cours", titre: "Études en développement informatique", lieu: "IUT (à compléter)", texte: "Programmation, bases de données, développement web, gestion de projet, travail en équipe." }
+  // Ajoute ici d’autres étapes : stages, jobs, certifications, engagements…
+];
+
+/* =====================================================
+   Rendu : pas besoin de toucher à la suite
+   ===================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+document.title = PROFIL.nom + " – Étudiant en développement informatique";
+$("logo").textContent = PROFIL.nom;
+$("nom").textContent = PROFIL.nom;
+$("titre").textContent = PROFIL.titre;
+$("sticker").textContent = PROFIL.dispo;
+$("intro").textContent = PROFIL.accroche;
+$("bio").textContent = PROFIL.bio;
+$("pied").textContent = PROFIL.nom;
+$("annee").textContent = new Date().getFullYear();
+["dl-top", "dl-hero", "dl-pdf", "pdf-lien"].forEach(i => $(i).href = PROFIL.portfolioPdf);
+$("dl-cv").href = PROFIL.cvPdf;
+$("pdf").src = PROFIL.portfolioPdf + "#view=FitH";
+
+$("chiffres").innerHTML = [
+  { valeur: PROFIL.age, label: "étudiant en informatique" },
+  { valeur: String(PROJETS.length), label: "projets en ligne" }
+].map(c => `<div><b>${esc(c.valeur)}</b>${esc(c.label)}</div>`).join("");
+
+$("infos").innerHTML = [
+  ["Lieu", esc(PROFIL.ville)],
+  ["Âge", esc(PROFIL.age)],
+  ["Email", `<a href="mailto:${esc(PROFIL.email)}">${esc(PROFIL.email)}</a>`],
+  PROFIL.tel && ["Tél.", `<a href="tel:${esc(PROFIL.tel.replace(/\s/g, ""))}">${esc(PROFIL.tel)}</a>`],
+  PROFIL.github && ["GitHub", `<a href="${esc(PROFIL.github)}" target="_blank" rel="noopener">${esc(PROFIL.github.replace(/^https?:\/\//, ""))}</a>`],
+  PROFIL.linkedin && ["LinkedIn", `<a href="${esc(PROFIL.linkedin)}" target="_blank" rel="noopener">Mon profil</a>`],
+  ["CV", `<a href="${esc(PROFIL.cvPdf)}" download>Télécharger</a>`]
+].filter(Boolean).map(([l, v]) => `<li><b>${l}</b><span>${v}</span></li>`).join("");
+
+// Projets + filtres par tag
+const tags = [...new Set(PROJETS.flatMap(p => p.tags || []))];
+let actif = "Tous";
+function rendreProjets() {
+  $("filtres").innerHTML = tags.length > 1 ? ["Tous", ...tags].map(t => `<button type="button" aria-pressed="${t === actif}" data-t="${esc(t)}">${esc(t)}</button>`).join("") : "";
+  $("filtres").querySelectorAll("button").forEach(b => b.onclick = () => { actif = b.dataset.t; rendreProjets(); });
+  $("grille").innerHTML = PROJETS.filter(p => actif === "Tous" || (p.tags || []).includes(actif)).map((p, i) => `
+    <article class="projet c${i % 5}">
+      <div class="img">${p.image ? `<img src="${esc(p.image)}" alt="Aperçu de ${esc(p.titre)}" loading="lazy" onerror="this.remove()">` : ""}${esc(p.titre.slice(0, 2))}</div>
+      <div class="corps">
+        <h3>${esc(p.titre)}</h3>
+        <p>${esc(p.description)}</p>
+        <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="liens">
+          ${p.lien ? `<a href="${esc(p.lien)}" target="_blank" rel="noopener">Voir le projet</a>` : ""}
+          ${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">Code source</a>` : ""}
         </div>
       </div>
-    `).join('');
-
-  document.getElementById('profile-contact').innerHTML = `
-    <a href="mailto:${profile.email}">${profile.email}</a>
-    <a href="tel:${profile.phone.replace(/\s+/g, '')}">${profile.phone}</a>
-    <span class="contact-text">${profile.location} · ${profile.age}</span>
-    <a href="${profile.cv}" download>Télécharger mon CV</a>
-  `;
+    </article>`).join("");
 }
-renderProfile();
+rendreProjets();
 
-/* =========================================================
-   Génération de la grille
-   ========================================================= */
-const grid = document.getElementById('project-grid');
+$("competences-liste").innerHTML = Object.entries(COMPETENCES).map(([cat, items]) =>
+  `<div><h3>${esc(cat)}</h3><div class="chips">${items.map(i => `<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
 
-function tileVisual(p){
-  if(p.image){
-    return `<img src="${p.image}" alt="${p.title}">`;
-  }
-  return `<div style="width:100%;height:100%;background:linear-gradient(160deg, ${p.color1}, ${p.color2});"></div>`;
+$("parcours-liste").innerHTML = PARCOURS.map(p =>
+  `<li><time>${esc(p.date)}</time><h3>${esc(p.titre)}</h3><p>${esc(p.lieu)}${p.texte ? " – " + esc(p.texte) : ""}</p></li>`).join("");
+
+$("loisirs-liste").innerHTML = Object.entries(LOISIRS).map(([t, l]) =>
+  `<div class="loisir"><h3>${esc(t)}</h3><ul>${l.map(([n, q]) => `<li>${esc(n)}<br><span>${esc(q)}</span></li>`).join("")}</ul></div>`).join("");
+
+$("contact-actions").innerHTML = `<a class="btn" href="mailto:${esc(PROFIL.email)}">${esc(PROFIL.email)}</a>` +
+  (PROFIL.tel ? `<a class="btn blanc" href="tel:${esc(PROFIL.tel.replace(/\s/g, ""))}">${esc(PROFIL.tel)}</a>` : "") +
+  (PROFIL.linkedin ? `<a class="btn blanc" href="${esc(PROFIL.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : "") +
+  (PROFIL.github ? `<a class="btn blanc" href="${esc(PROFIL.github)}" target="_blank" rel="noopener">GitHub</a>` : "");
+
+/* =====================================================
+   Saisie cachée (dans le vide) → bouton enflammé → jeux du dossier ./IA
+   Le mot n’est pas écrit dans le code : seule son empreinte est comparée.
+   ===================================================== */
+const GAMES_DIR = "IA";
+const CODE_LEN = 8, CODE_HASH = 8343806820229254;
+function empreinte(str, seed = 7) {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
 }
+const fireFab = $("fire-fab"), gamesOverlay = $("games-overlay"), gamesList = $("games-list");
 
-projects.forEach((p, i) => {
-  const tile = document.createElement('button');
-  tile.className = 'tile';
-  tile.innerHTML = `
-    <div class="tile-face">${tileVisual(p)}</div>
-    <div class="tile-title">${p.title}</div>
-  `;
-  tile.addEventListener('click', () => openProject(i));
-  grid.appendChild(tile);
-});
-
-slots = emptySlotsCount - projects.length
-for(let i = 0; i < slots; i++){
-  const empty = document.createElement('div');
-  empty.className = 'tile tile-empty';
-  empty.innerHTML = `
-    <div class="tile-face"></div>
-    <div class="tile-title">&nbsp;</div>
-  `;
-  grid.appendChild(empty);
-}
-
-/* =========================================================
-   Modale projet
-   ========================================================= */
-const projectOverlay = document.getElementById('project-overlay');
-const modalImage = document.getElementById('modal-image');
-const modalTag = document.getElementById('modal-tag');
-const modalTitle = document.getElementById('modal-title');
-const modalDesc = document.getElementById('modal-desc');
-const modalLink = document.getElementById('modal-link');
-
-function openProject(i){
-  const p = projects[i];
-  if(p.image){
-    modalImage.src = p.image;
-    modalImage.style.display = 'block';
-  } else {
-    modalImage.style.display = 'none';
-  }
-  modalTag.textContent = p.tag;
-  modalTitle.textContent = p.title;
-  modalDesc.textContent = p.description;
-  modalLink.href = p.link;
-  projectOverlay.classList.add('active');
-}
-
-/* =========================================================
-   Fermeture des modales
-   ========================================================= */
-document.querySelectorAll('[data-close]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active'));
-  });
-});
-document.querySelectorAll('.overlay').forEach(overlay => {
-  overlay.addEventListener('click', (e) => {
-    if(e.target === overlay) overlay.classList.remove('active');
-  });
-});
-document.addEventListener('keydown', (e) => {
-  if(e.key === 'Escape') document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active'));
-});
-
-/* =========================================================
-   Bouton "visage" -> infos personnelles
-   ========================================================= */
-document.getElementById('profile-btn').addEventListener('click', () => {
-  document.getElementById('profile-overlay').classList.add('active');
-});
-
-
-/* =========================================================
-   Mode nuit (soleil) — mémorisé dans le navigateur
-   ========================================================= */
-const sunPath = `<circle cx="12" cy="12" r="4"></circle>
-  <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>`;
-const moonPath = `<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>`;
-
-const themeToggle = document.getElementById('theme-toggle');
-const themeIcon = document.getElementById('theme-icon');
-const body = document.body;
-
-function applyTheme(theme){
-  body.setAttribute('data-theme', theme);
-  themeIcon.innerHTML = theme === 'dark' ? moonPath : sunPath;
-  localStorage.setItem('portfolio-theme', theme);
-}
-applyTheme(localStorage.getItem('portfolio-theme') || 'light');
-
-themeToggle.addEventListener('click', () => {
-  const next = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
-});
-
-/* =========================================================
-   Taille des vignettes (les deux boutons carrés)
-   ========================================================= */
-const densities = ['grand', 'moyen', 'petit'];
-const mainEl = document.querySelector('main');
-
-function setDensity(d){
-  mainEl.setAttribute('data-density', d);
-  localStorage.setItem('portfolio-density', d);
-}
-setDensity(localStorage.getItem('portfolio-density') || 'moyen');
-
-document.getElementById('size-up').addEventListener('click', () => {
-  const idx = densities.indexOf(mainEl.getAttribute('data-density'));
-  setDensity(densities[Math.max(idx - 1, 0)]);
-});
-document.getElementById('size-down').addEventListener('click', () => {
-  const idx = densities.indexOf(mainEl.getAttribute('data-density'));
-  setDensity(densities[Math.min(idx + 1, densities.length - 1)]);
-});
-
-/* =========================================================
-   Code secret "firedark" -> bouton enflammé -> jeux du dossier ./IA
-   ========================================================= */
-const SECRET_CODE = 'firedark';
-const GAMES_DIR   = 'IA';           // dossier contenant les jeux
-const fireFab     = document.getElementById('fire-fab');
-const gamesOverlay= document.getElementById('games-overlay');
-const gamesList   = document.getElementById('games-list');
-
-let typedBuffer = '';
-document.addEventListener('keydown', (e) => {
+let saisie = "";
+document.addEventListener("keydown", e => {
   const t = e.target;
-  // "dans le vide" : on ignore la saisie dans un champ de texte
-  if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-  if(e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
-  typedBuffer = (typedBuffer + e.key.toLowerCase()).slice(-SECRET_CODE.length);
-  if(typedBuffer === SECRET_CODE){
-    typedBuffer = '';
-    igniteFire();
-  }
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+  saisie = (saisie + e.key.toLowerCase()).slice(-CODE_LEN);
+  if (saisie.length === CODE_LEN && empreinte(saisie) === CODE_HASH) { saisie = ""; bascule(); }
 });
 
-function igniteFire(){
-  // retaper le code : si le bouton est déjà là, on l'éteint
-  if(fireFab.classList.contains('show')){
-    extinguishFire();
+function bascule() {   // même saisie : le bouton apparaît, puis disparaît
+  if (fireFab.classList.contains("show")) {
+    gamesOverlay.classList.remove("active");
+    fireFab.classList.add("hide");
+    setTimeout(() => fireFab.classList.remove("show", "hide"), 400);
     return;
   }
-  fireFab.classList.remove('hide');
-  void fireFab.offsetWidth;                       // relance l'animation
-  fireFab.classList.add('show');
+  fireFab.classList.remove("hide");
+  void fireFab.offsetWidth;
+  fireFab.classList.add("show");
 }
+fireFab.onclick = () => { gamesOverlay.classList.add("active"); chargerJeux(); };
+$("games-close").onclick = () => gamesOverlay.classList.remove("active");
+gamesOverlay.onclick = e => { if (e.target === gamesOverlay) gamesOverlay.classList.remove("active"); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") gamesOverlay.classList.remove("active"); });
 
-function extinguishFire(){
-  gamesOverlay.classList.remove('active');
-  fireFab.classList.add('hide');
-  setTimeout(() => {
-    fireFab.classList.remove('show','hide');
-  }, 400);
-}
-
-fireFab.addEventListener('click', () => {
-  gamesOverlay.classList.add('active');
-  loadGames();
-});
-
-/* ---- Découverte des jeux ---- */
-let gamesPromise = null;
-function loadGames(){
-  if(!gamesPromise){
+let jeuxPromise = null;
+function chargerJeux() {
+  if (!jeuxPromise) {
     gamesList.innerHTML = '<div class="games-status">Chargement des jeux…</div>';
-    gamesPromise = discoverGames().catch(() => []);
-    gamesPromise.then(renderGames);
-  } else {
-    gamesPromise.then(renderGames);
+    jeuxPromise = trouverJeux().catch(() => []);
   }
+  jeuxPromise.then(afficherJeux);
 }
 
-async function discoverGames(){
-  let entries = await listViaGitHubApi();
-  if(!entries) entries = await listViaDirectoryIndex();
-  if(!entries) return [];
-
-  const games = [];
-  await Promise.all(entries.map(async (en) => {
-    if(en.type === 'file' && /\.html?$/i.test(en.name)){
-      games.push({ name: en.name.replace(/\.html?$/i, ''), url: `${GAMES_DIR}/${encodeURIComponent(en.name)}` });
-    } else if(en.type === 'dir'){
-      // un sous-dossier compte comme un jeu s'il contient un index.html
-      const url = `${GAMES_DIR}/${encodeURIComponent(en.name)}/`;
-      try{
-        const r = await fetch(url + 'index.html', { method:'HEAD' });
-        if(r.ok) games.push({ name: en.name, url });
-      }catch(_){}
+async function trouverJeux() {
+  let entrees = await listerViaGitHub();
+  if (!entrees) entrees = await listerViaIndex();
+  if (!entrees) return [];
+  const jeux = [];
+  await Promise.all(entrees.map(async en => {
+    if (en.type === "file" && /\.html?$/i.test(en.name)) {
+      jeux.push({ name: en.name.replace(/\.html?$/i, ""), url: `${GAMES_DIR}/${encodeURIComponent(en.name)}` });
+    } else if (en.type === "dir") {
+      const url = `${GAMES_DIR}/${encodeURIComponent(en.name)}/`;   // un dossier = un jeu s’il contient index.html
+      try { const r = await fetch(url + "index.html", { method: "HEAD" }); if (r.ok) jeux.push({ name: en.name, url }); } catch (_) {}
     }
   }));
-  return games.sort((a,b) => a.name.localeCompare(b.name, 'fr', { numeric:true, sensitivity:'base' }));
+  return jeux.sort((a, b) => a.name.localeCompare(b.name, "fr", { numeric: true, sensitivity: "base" }));
 }
 
-/* Sur GitHub Pages : l'API GitHub liste le contenu du dossier */
-async function listViaGitHubApi(){
+// Sur GitHub Pages : l’API GitHub liste le contenu du dossier
+async function listerViaGitHub() {
   const host = location.hostname;
-  if(!host.endsWith('.github.io')) return null;
-  const owner = host.split('.')[0];
-  const first = location.pathname.split('/').filter(Boolean)[0];
-  const repo  = (first && !first.includes('.')) ? first : `${owner}.github.io`;
-  try{
+  if (!host.endsWith(".github.io")) return null;
+  const owner = host.split(".")[0];
+  const premier = location.pathname.split("/").filter(Boolean)[0];
+  const repo = (premier && !premier.includes(".")) ? premier : `${owner}.github.io`;
+  try {
     const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${GAMES_DIR}`);
-    if(!r.ok) return null;
+    if (!r.ok) return null;
     const data = await r.json();
-    return Array.isArray(data) ? data.map(d => ({ name:d.name, type:d.type })) : null;
-  }catch(_){ return null; }
+    return Array.isArray(data) ? data.map(d => ({ name: d.name, type: d.type })) : null;
+  } catch (_) { return null; }
 }
 
-/* En local (Live Server, python -m http.server…) : on lit la page d'index du dossier */
-async function listViaDirectoryIndex(){
-  try{
+// En local (Live Server, python -m http.server…) : lecture de la page d’index du dossier
+async function listerViaIndex() {
+  try {
     const r = await fetch(`${GAMES_DIR}/`);
-    if(!r.ok) return null;
-    const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+    if (!r.ok) return null;
+    const doc = new DOMParser().parseFromString(await r.text(), "text/html");
     const base = new URL(`${GAMES_DIR}/`, location.href);
-    const seen = new Set(), out = [];
-    doc.querySelectorAll('a[href]').forEach(a => {
-      const raw = a.getAttribute('href');
-      if(!raw || raw.startsWith('?') || raw.startsWith('#') || raw.startsWith('..')) return;
+    const vus = new Set(), out = [];
+    doc.querySelectorAll("a[href]").forEach(a => {
+      const raw = a.getAttribute("href");
+      if (!raw || raw.startsWith("?") || raw.startsWith("#") || raw.startsWith("..")) return;
       const u = new URL(raw, base);
-      if(u.origin !== base.origin || !u.pathname.startsWith(base.pathname) || u.pathname === base.pathname) return;
-      const rel = decodeURIComponent(u.pathname.slice(base.pathname.length)).replace(/\/$/, '');
-      if(!rel || rel.includes('/') || seen.has(rel)) return;
-      seen.add(rel);
-      out.push({ name: rel, type: u.pathname.endsWith('/') ? 'dir' : 'file' });
+      if (u.origin !== base.origin || !u.pathname.startsWith(base.pathname) || u.pathname === base.pathname) return;
+      const rel = decodeURIComponent(u.pathname.slice(base.pathname.length)).replace(/\/$/, "");
+      if (!rel || rel.includes("/") || vus.has(rel)) return;
+      vus.add(rel);
+      out.push({ name: rel, type: u.pathname.endsWith("/") ? "dir" : "file" });
     });
     return out;
-  }catch(_){ return null; }
+  } catch (_) { return null; }
 }
 
-/* ---- Affichage ---- */
-const gameColors = [['#ff9a1f','#e8340c'],['#7a3cff','#5ee7ff'],['#2b8a84','#b8935a'],['#cc0000','#3b4cca'],['#f5a623','#f76b1c']];
-function renderGames(games){
-  gamesList.innerHTML = '';
-  if(!games.length){
-    const d = document.createElement('div');
-    d.className = 'games-status';
-    d.textContent = `Aucun jeu trouvé dans ./${GAMES_DIR}.`;
-    gamesList.appendChild(d);
-    return;
-  }
-  games.forEach((g, i) => {
-    const [c1, c2] = gameColors[i % gameColors.length];
-    const a = document.createElement('a');
-    a.className = 'game-row';
-    a.href = g.url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-
-    const icon = document.createElement('div');
-    icon.className = 'game-icon';
-    icon.style.background = `linear-gradient(160deg, ${c1}, ${c2})`;
-    icon.textContent = g.name.charAt(0).toUpperCase();
-
-    const name = document.createElement('div');
-    name.className = 'game-name';
-    name.textContent = g.name;
-
-    a.append(icon, name);
-    a.insertAdjacentHTML('beforeend',
-      '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>');
+const couleursJeux = ["#FF4F8B", "#3B4BFF", "#2EE6A6", "#FF7A3D", "#E8340C"];
+function afficherJeux(jeux) {
+  gamesList.innerHTML = "";
+  if (!jeux.length) { gamesList.innerHTML = `<div class="games-status">Aucun jeu trouvé dans ./${GAMES_DIR}.</div>`; return; }
+  jeux.forEach((g, i) => {
+    const a = document.createElement("a");
+    a.className = "game-row"; a.href = g.url; a.target = "_blank"; a.rel = "noopener";
+    const ic = document.createElement("div");
+    ic.className = "game-icon"; ic.style.background = couleursJeux[i % couleursJeux.length]; ic.textContent = g.name.charAt(0).toUpperCase();
+    const nom = document.createElement("div");
+    nom.className = "game-name"; nom.textContent = g.name;
+    a.append(ic, nom);
     gamesList.appendChild(a);
   });
 }
