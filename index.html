@@ -67,7 +67,7 @@ h2 mark{background:var(--pink);color:#fff;padding:0 .3em;border:var(--bord);bord
 .projet{border:var(--bord);border-radius:20px;box-shadow:var(--ombre);overflow:hidden;display:flex;flex-direction:column;background:var(--card);transition:transform .15s,box-shadow .15s}
 .projet:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:9px 9px 0 var(--ink)}
 .projet .img{aspect-ratio:4/3;border-bottom:var(--bord);display:grid;place-items:center;font:800 4.5rem var(--display);letter-spacing:-.05em;overflow:hidden}
-.projet .img img{width:100%;height:100%;object-fit:cover}
+.projet .img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .c0 .img{background:var(--pink);color:#fff}.c1 .img{background:var(--mint);color:var(--dark)}.c2 .img{background:var(--orange);color:var(--dark)}.c3 .img{background:var(--blue);color:#fff}.c4 .img{background:var(--yellow);color:var(--dark)}
 .projet .corps{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
 .projet h3{margin:0;font:800 1.35rem var(--display)}
@@ -357,7 +357,7 @@ function rendreProjets() {
   $("filtres").querySelectorAll("button").forEach(b => b.onclick = () => { actif = b.dataset.t; rendreProjets(); });
   $("grille").innerHTML = PROJETS.filter(p => actif === "Tous" || (p.tags || []).includes(actif)).map((p, i) => `
     <article class="projet c${i % 5}">
-      <div class="img">${p.image ? `<img src="${esc(p.image)}" alt="Aperçu de ${esc(p.titre)}" loading="lazy" onerror="this.remove()">` : ""}${esc(p.titre.slice(0, 2))}</div>
+      <div class="img">${p.image ? `<img src="${esc(p.image)}" alt="Aperçu de ${esc(p.titre)}" loading="lazy" data-i="${esc(p.titre.slice(0, 2))}" onerror="this.outerHTML='<span>'+this.dataset.i+'</span>'">` : `<span>${esc(p.titre.slice(0, 2))}</span>`}</div>
       <div class="corps">
         <h3>${esc(p.titre)}</h3>
         <p>${esc(p.description)}</p>
