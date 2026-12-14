@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme-portfolio");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Johnny Granger – Étudiant en développement informatique</title>
 <meta name="description" content="Portfolio de Johnny Granger, étudiant en développement informatique : projets, compétences, CV et contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,10 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F4F5FF; --ink:#0B1020; --blue:#3B4BFF; --pink:#FF4F8B; --yellow:#FFD23F; --mint:#2EE6A6; --orange:#FF7A3D;
+  --paper:#07080C; --ink:#F4F5FF; --dark:#0B1020; --card:#13151E; --inv:#0B1020; --muted:#A7ADCB; --foot-bg:#000; --foot-fg:#F4F5FF; --hero-hi:var(--yellow); --hero-bg:radial-gradient(ellipse at 85% 10%,rgba(59,75,255,.40),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(255,79,139,.16),transparent 50%),#0B0D17; color-scheme:dark; --blue:#3B4BFF; --pink:#FF4F8B; --yellow:#FFD23F; --mint:#2EE6A6; --orange:#FF7A3D;
   --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
   --bord:3px solid var(--ink); --ombre:6px 6px 0 var(--ink);
 }
+:root[data-theme="light"]{--paper:#F4F5FF; --ink:#0B1020; --dark:#0B1020; --card:#FFFFFF; --inv:#FFFFFF; --muted:#5A6075; --foot-bg:#0B1020; --foot-fg:#FFFFFF; --hero-hi:#FFFFFF; --hero-bg:var(--blue); color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -28,85 +30,82 @@ a{color:inherit}
 .top nav{display:flex;gap:1.2rem;font-weight:600}
 .top nav a{text-decoration:none}
 .top nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--pink)}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;background:var(--yellow);color:var(--ink);border:var(--bord);border-radius:12px;box-shadow:4px 4px 0 var(--ink);font-weight:600;text-decoration:none;cursor:pointer;font-family:var(--body);font-size:1rem;transition:transform .12s,box-shadow .12s}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;background:var(--yellow);color:var(--dark);border:var(--bord);border-radius:12px;box-shadow:4px 4px 0 var(--ink);font-weight:600;text-decoration:none;cursor:pointer;font-family:var(--body);font-size:1rem;transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .btn.bleu{background:var(--blue);color:#fff}
 .btn.blanc{background:#fff}
+.theme-btn{padding:.5rem .9rem;font-size:.9rem;white-space:nowrap}
 
-.hero{background:var(--blue);color:#fff;border-bottom:var(--bord);position:relative;overflow:hidden}
+.hero{background:var(--hero-bg);color:#fff;border-bottom:var(--bord);position:relative;overflow:hidden}
 .hero .wrap{padding-top:clamp(3rem,8vw,6rem);padding-bottom:clamp(3rem,8vw,5.5rem);position:relative;z-index:1}
-.hero .bonjour{font:500 1.3rem var(--display);margin:0 0 .5rem}
+.hero .bonjour{font:500 1.3rem var(--display);margin:0 0 .5rem;color:var(--hero-hi)}
 .hero h1{font:800 clamp(3.2rem,11vw,9rem)/.92 var(--display);letter-spacing:-.04em;margin:0}
 .hero .role{font:500 clamp(1.2rem,2.6vw,1.9rem)/1.3 var(--display);max-width:30ch;margin:1.5rem 0 2rem}
 .hero .actions{display:flex;flex-wrap:wrap;gap:1rem}
-.sticker{position:absolute;right:clamp(1rem,8vw,7rem);top:clamp(2rem,6vw,5rem);background:var(--mint);color:var(--ink);border:var(--bord);border-radius:50%;width:180px;height:180px;display:grid;place-items:center;text-align:center;font:800 1.05rem/1.15 var(--display);padding:1.1rem;transform:rotate(12deg);box-shadow:var(--ombre);animation:flotte 4s ease-in-out infinite}
+.sticker{position:absolute;right:clamp(1rem,8vw,7rem);top:clamp(2rem,6vw,5rem);background:var(--mint);color:var(--dark);border:var(--bord);border-radius:50%;width:180px;height:180px;display:grid;place-items:center;text-align:center;font:800 1.05rem/1.15 var(--display);padding:1.1rem;transform:rotate(12deg);box-shadow:var(--ombre);animation:flotte 4s ease-in-out infinite}
 @keyframes flotte{50%{transform:rotate(6deg) translateY(-8px)}}
-.forme{position:absolute;border:var(--bord);z-index:0}
-.f1{width:120px;height:120px;background:var(--pink);border-radius:50%;right:-30px;bottom:30px}
-.f2{width:90px;height:90px;background:var(--yellow);transform:rotate(20deg);right:22%;bottom:-30px}
-.f3{width:0;height:0;border:0;border-left:45px solid transparent;border-right:45px solid transparent;border-bottom:80px solid var(--orange);right:36%;top:40%;opacity:.9}
 
 section{padding:clamp(3rem,7vw,5.5rem) 0}
 h2{font:800 clamp(2.2rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.03em;margin:0 0 2rem}
 h2 mark{background:var(--pink);color:#fff;padding:0 .3em;border:var(--bord);border-radius:10px;display:inline-block;transform:rotate(-1.5deg)}
 .apropos .grille2{display:grid;grid-template-columns:1.6fr 1fr;gap:2.5rem;align-items:start}
 .intro{font:500 clamp(1.5rem,3vw,2.3rem)/1.2 var(--display);letter-spacing:-.02em;margin:0 0 1rem}
-.fiche{background:#fff;border:var(--bord);border-radius:18px;box-shadow:var(--ombre);padding:1.4rem;display:grid;gap:.7rem}
+.fiche{background:var(--card);border:var(--bord);border-radius:18px;box-shadow:var(--ombre);padding:1.4rem;display:grid;gap:.7rem}
 .fiche h3{margin:0;font:800 1.3rem var(--display)}
 .fiche ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .fiche li{display:flex;gap:.7rem;border-bottom:2px dashed var(--ink);padding-bottom:.45rem;word-break:break-word}
 .fiche li b{min-width:5.5rem}
 .fiche a{font-weight:600}
 .chiffres{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}
-.chiffres div{background:var(--mint);border:var(--bord);border-radius:14px;padding:.6rem 1rem;font-weight:600}
+.chiffres div{background:var(--mint);color:var(--dark);border:var(--bord);border-radius:14px;padding:.6rem 1rem;font-weight:600}
 .chiffres b{font:800 1.8rem var(--display);display:block;line-height:1.1}
 
 .filtres{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
-.filtres button{font:600 .95rem var(--body);padding:.4rem 1rem;border-radius:99px;border:var(--bord);background:#fff;color:var(--ink);cursor:pointer}
-.filtres button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.filtres button{font:600 .95rem var(--body);padding:.4rem 1rem;border-radius:99px;border:var(--bord);background:var(--card);color:var(--ink);cursor:pointer}
+.filtres button[aria-pressed="true"]{background:var(--ink);color:var(--inv)}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.8rem}
-.projet{border:var(--bord);border-radius:20px;box-shadow:var(--ombre);overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:transform .15s,box-shadow .15s}
+.projet{border:var(--bord);border-radius:20px;box-shadow:var(--ombre);overflow:hidden;display:flex;flex-direction:column;background:var(--card);transition:transform .15s,box-shadow .15s}
 .projet:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:9px 9px 0 var(--ink)}
 .projet .img{aspect-ratio:4/3;border-bottom:var(--bord);display:grid;place-items:center;font:800 4.5rem var(--display);letter-spacing:-.05em;overflow:hidden}
 .projet .img img{width:100%;height:100%;object-fit:cover}
-.c0 .img{background:var(--pink);color:#fff}.c1 .img{background:var(--mint)}.c2 .img{background:var(--orange)}.c3 .img{background:var(--blue);color:#fff}.c4 .img{background:var(--yellow)}
+.c0 .img{background:var(--pink);color:#fff}.c1 .img{background:var(--mint);color:var(--dark)}.c2 .img{background:var(--orange);color:var(--dark)}.c3 .img{background:var(--blue);color:#fff}.c4 .img{background:var(--yellow);color:var(--dark)}
 .projet .corps{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
 .projet h3{margin:0;font:800 1.35rem var(--display)}
 .projet p{margin:0;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem}
 .tags span{font-size:.8rem;font-weight:600;border:2px solid var(--ink);border-radius:99px;padding:.05rem .6rem}
 .liens{display:flex;gap:.6rem;flex-wrap:wrap}
-.liens a{font-weight:600;font-size:.9rem;border:var(--bord);border-radius:10px;padding:.3rem .8rem;text-decoration:none;background:var(--yellow)}
-.liens a:hover{background:var(--ink);color:#fff}
+.liens a{font-weight:600;font-size:.9rem;border:var(--bord);border-radius:10px;padding:.3rem .8rem;text-decoration:none;background:var(--yellow);color:var(--dark)}
+.liens a:hover{background:var(--ink);color:var(--inv)}
 
-.comp-fond{background:var(--ink);color:#fff;border-top:var(--bord);border-bottom:var(--bord)}
+.comp-fond{background:var(--card);color:var(--ink);border-top:var(--bord);border-bottom:var(--bord)}
 .competences{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem}
 .competences h3{font:800 1.4rem var(--display);margin:0 0 .8rem;color:var(--yellow)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.chips span{border:2px solid #fff;border-radius:99px;padding:.25rem .85rem;font-weight:600;transition:background .15s,color .15s}
-.chips span:hover{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.chips span{border:2px solid var(--ink);border-radius:99px;padding:.25rem .85rem;font-weight:600;transition:background .15s,color .15s}
+.chips span:hover{background:var(--mint);color:var(--dark);border-color:var(--mint)}
 
 .parcours{list-style:none;margin:0;padding:0 0 0 2rem;border-left:5px solid var(--ink);display:grid;gap:2rem}
-.parcours li{position:relative;background:#fff;border:var(--bord);border-radius:16px;padding:1rem 1.3rem;box-shadow:5px 5px 0 var(--ink)}
+.parcours li{position:relative;background:var(--card);border:var(--bord);border-radius:16px;padding:1rem 1.3rem;box-shadow:5px 5px 0 var(--ink)}
 .parcours li::before{content:"";position:absolute;left:-2.95rem;top:1.3rem;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--pink);border:var(--bord)}
-.parcours time{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:99px;padding:0 .7rem;font-weight:600;font-size:.85rem}
+.parcours time{display:inline-block;color:var(--dark);background:var(--yellow);border:2px solid var(--ink);border-radius:99px;padding:0 .7rem;font-weight:600;font-size:.85rem}
 .parcours h3{margin:.4rem 0 .1rem;font:800 1.25rem var(--display)}
 .parcours p{margin:0}
 
 .loisirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem}
-.loisir{background:#fff;border:var(--bord);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:1rem 1.2rem}
+.loisir{background:var(--card);border:var(--bord);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:1rem 1.2rem}
 .loisir h3{margin:0 0 .5rem;font:800 1.2rem var(--display)}
 .loisir ul{margin:0;padding-left:1.1rem}
-.loisir li span{color:#5A6075;font-size:.92rem}
+.loisir li span{color:var(--muted);font-size:.92rem}
 .pdf-cadre{background:var(--mint);border:var(--bord);border-radius:20px;box-shadow:var(--ombre);padding:1rem}
 .pdf{width:100%;height:80vh;min-height:520px;border:var(--bord);border-radius:12px;background:#fff;display:block}
 .pdf-barre{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:1rem}
 
 .contact{background:var(--pink);color:#fff;border-top:var(--bord)}
-.contact h2 mark{background:var(--yellow);color:var(--ink)}
+.contact h2 mark{background:var(--yellow);color:var(--dark)}
 .contact p{font:500 1.5rem/1.3 var(--display);max-width:28ch}
 .contact .actions{display:flex;flex-wrap:wrap;gap:1rem}
-footer{background:var(--ink);color:#fff;padding:1.5rem 0;font-size:.9rem}
+footer{background:var(--foot-bg);color:var(--foot-fg);border-top:var(--bord);padding:1.5rem 0;font-size:.9rem}
 
 /* Bouton enflammé + fenêtre des jeux (affichés via le code caché) */
 .fire-fab{position:fixed;right:18px;top:50%;z-index:60;width:62px;height:78px;border:none;border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;background:radial-gradient(circle at 50% 80%,#5a1a05 0%,#240a06 70%);box-shadow:0 0 18px 4px rgba(255,120,20,.65),0 0 46px 10px rgba(255,60,0,.35),inset 0 -6px 14px rgba(255,140,30,.35);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;transform:translateY(-50%)}
@@ -128,8 +127,8 @@ footer{background:var(--ink);color:#fff;padding:1.5rem 0;font-size:.9rem}
 .games-head h2{margin:0;font-size:1.5rem}
 .games-head small{display:block;opacity:.9;font-size:.85rem}
 .games-list{padding:1.2rem;display:grid;gap:.7rem}
-.game-row{display:flex;align-items:center;gap:.9rem;padding:.6rem .9rem;border:var(--bord);border-radius:14px;background:#fff;text-decoration:none;font:800 1.05rem var(--display);box-shadow:3px 3px 0 var(--ink)}
-.game-row:hover{background:var(--yellow)}
+.game-row{display:flex;align-items:center;gap:.9rem;padding:.6rem .9rem;border:var(--bord);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font:800 1.05rem var(--display);box-shadow:3px 3px 0 var(--ink)}
+.game-row:hover{background:var(--yellow);color:var(--dark)}
 .game-icon{width:42px;height:42px;border:var(--bord);border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
 .game-name{flex:1;word-break:break-word}
 .games-status{text-align:center;padding:1.2rem}
@@ -150,12 +149,12 @@ footer{background:var(--ink);color:#fff;padding:1.5rem 0;font-size:.9rem}
     <nav aria-label="Sections">
       <a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#loisirs">Loisirs</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
     </nav>
+    <button class="btn blanc theme-btn" id="theme" type="button"></button>
     <a class="btn" id="dl-top" href="#" download>Télécharger le portfolio</a>
   </div>
 </header>
 
 <div class="hero">
-  <div class="forme f1"></div><div class="forme f2"></div><div class="forme f3"></div>
   <div class="sticker" id="sticker"></div>
   <div class="wrap">
     <p class="bonjour">Salut, moi c’est</p>
@@ -274,7 +273,7 @@ const PROFIL = {
   github: "https://github.com/firedarkrp-pro",
   linkedin: "",
   portfolioPdf: "portfolio.pdf",          // à placer à côté de index.html
-  cvPdf: "CV_Johnny_Granger.pdf",
+  cvPdf: ["CV_Johnny_Granger.pdf", "CV.pdf"],   // noms essayés dans l’ordre (même dossier que index.html)
   accroche: "Je conçois des sites web et des applications, avec le souci du code propre et du travail d’équipe.",
   bio: "Étudiant en développement informatique, je conçois aussi bien des sites web que des applications, avec une attention particulière portée à la gestion de projet, au travail en équipe et à la qualité du code."
 };
@@ -332,7 +331,7 @@ $("bio").textContent = PROFIL.bio;
 $("pied").textContent = PROFIL.nom;
 $("annee").textContent = new Date().getFullYear();
 ["dl-top", "dl-hero", "dl-pdf", "pdf-lien"].forEach(i => $(i).href = PROFIL.portfolioPdf);
-$("dl-cv").href = PROFIL.cvPdf;
+$("dl-cv").href = PROFIL.cvPdf[0];
 $("pdf").src = PROFIL.portfolioPdf + "#view=FitH";
 
 $("chiffres").innerHTML = [
@@ -347,7 +346,7 @@ $("infos").innerHTML = [
   PROFIL.tel && ["Tél.", `<a href="tel:${esc(PROFIL.tel.replace(/\s/g, ""))}">${esc(PROFIL.tel)}</a>`],
   PROFIL.github && ["GitHub", `<a href="${esc(PROFIL.github)}" target="_blank" rel="noopener">${esc(PROFIL.github.replace(/^https?:\/\//, ""))}</a>`],
   PROFIL.linkedin && ["LinkedIn", `<a href="${esc(PROFIL.linkedin)}" target="_blank" rel="noopener">Mon profil</a>`],
-  ["CV", `<a href="${esc(PROFIL.cvPdf)}" download>Télécharger</a>`]
+  ["CV", `<a id="cv-info" href="${esc(PROFIL.cvPdf[0])}" download>Télécharger</a>`]
 ].filter(Boolean).map(([l, v]) => `<li><b>${l}</b><span>${v}</span></li>`).join("");
 
 // Projets + filtres par tag
@@ -380,6 +379,31 @@ $("parcours-liste").innerHTML = PARCOURS.map(p =>
 
 $("loisirs-liste").innerHTML = Object.entries(LOISIRS).map(([t, l]) =>
   `<div class="loisir"><h3>${esc(t)}</h3><ul>${l.map(([n, q]) => `<li>${esc(n)}<br><span>${esc(q)}</span></li>`).join("")}</ul></div>`).join("");
+
+// CV : on prend le premier fichier qui existe vraiment ; s’il n’y en a aucun, les boutons CV sont masqués (pas de 404)
+(async function () {
+  let trouve = PROFIL.cvPdf[0];
+  if (/^https?:/.test(location.protocol)) {
+    trouve = null;
+    for (const f of PROFIL.cvPdf) {
+      try { const r = await fetch(f, { method: "HEAD", cache: "no-store" }); if (r.ok) { trouve = f; break; } } catch (_) {}
+    }
+  }
+  const liens = [$("dl-cv"), $("cv-info")];
+  liens.forEach(a => { if (!a) return; if (trouve) a.href = trouve; else (a.closest("li") || a).remove(); });
+})();
+
+// Thème : sombre par défaut, clair en option (choix mémorisé)
+function appliquerTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("theme").textContent = t === "dark" ? "Mode clair" : "Mode sombre";
+}
+appliquerTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+$("theme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  appliquerTheme(t);
+  try { localStorage.setItem("theme-portfolio", t); } catch (_) {}
+};
 
 $("contact-actions").innerHTML = `<a class="btn" href="mailto:${esc(PROFIL.email)}">${esc(PROFIL.email)}</a>` +
   (PROFIL.tel ? `<a class="btn blanc" href="tel:${esc(PROFIL.tel.replace(/\s/g, ""))}">${esc(PROFIL.tel)}</a>` : "") +
